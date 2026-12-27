@@ -43,3 +43,20 @@ int read_students(const char *path, Student *arr, int max_n)
     }
     return n;
 }
+
+int count_nonempty_lines(const char *path)
+{
+    FILE *fp = fopen(path, "r");
+    if (!fp) return -1;
+    char line[MAX_LINE];
+    int count = 0;
+    while (fgets(line, sizeof(line), fp) != NULL) {
+        int nonempty = 0;
+        for (char *p = line; *p != '\0'; p++) {
+            if (!isspace((unsigned char)*p)) { nonempty = 1; break; }
+        }
+        if (nonempty) count++;
+    }
+    fclose(fp);
+    return count;
+}

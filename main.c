@@ -24,5 +24,11 @@ int main(int argc, char *argv[])
     printf("%-12s %-10s %s\n", "学号", "姓名", "成绩");
     for (int i = 0; i < n; i++)
         printf("%-12s %-10s %d\n", arr[i].id, arr[i].name, arr[i].score);
+    int nonempty = count_nonempty_lines(argv[1]);
+    if (nonempty < 0) {
+        fprintf(stderr, "错误：无法统计非空行\n");
+        return 1;
+    }
+    printf("\n非空行数: %d\n", nonempty);
     return 0;
 }
